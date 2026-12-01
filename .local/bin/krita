@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Starting Krita with hyprqt6engine loaded segfaults in
+# CHyprPlatformTheme::themeHint: Krita creates a second QGuiApplication while
+# probing OpenGL, which invalidates the ConfigManager pointers the platform
+# theme cached. It also logs "Could not create wl_egl_window with size 0x0"
+# just before dying. Fall back to Qt's default platform theme for Krita only;
+# the rest of the session keeps hyprqt6engine.
+unset QT_QPA_PLATFORMTHEME
+exec /usr/bin/krita "$@"
