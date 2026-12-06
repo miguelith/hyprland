@@ -273,9 +273,23 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
 
--- Screenshots
+-- Screenshots (clipboard only, not saved)
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
 hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("grim - | wl-copy"))
+
+-- Screenshots (saved to ~/Pictures/screenshots)
+hl.bind(
+	"SHIFT + Print",
+	hl.dsp.exec_cmd(
+		'mkdir -p "$HOME/Pictures/screenshots" && grim -g "$(slurp)" "$HOME/Pictures/screenshots/$(date +%Y-%m-%d-%H-%M-%S).png"'
+	)
+)
+hl.bind(
+	mainMod .. " + SHIFT + Print",
+	hl.dsp.exec_cmd(
+		'mkdir -p "$HOME/Pictures/screenshots" && grim "$HOME/Pictures/screenshots/$(date +%Y-%m-%d-%H-%M-%S).png"'
+	)
+)
 
 -- Clipboard
 -- cliphist already emits newest entries first; keep Wofi from re-sorting them
